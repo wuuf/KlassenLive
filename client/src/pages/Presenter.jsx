@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { api, getConfig, joinBase, formatCode } from '../lib/api.js';
+import { api, getConfig, joinBase, formatCode, BASE } from '../lib/api.js';
 import { connect, emitAck } from '../lib/socket.js';
 import { getTheme, SLIDE_TYPES } from '../lib/themes.js';
 import SlideView from '../components/SlideView.jsx';
@@ -247,7 +247,7 @@ export default function Presenter() {
           {error && <span className="text-red-300 text-sm mr-2" onClick={() => setError('')}>{error}</span>}
           <button className="ctrl" onClick={() => setQrBig(true)} title="Taste Q">▦ QR</button>
           <button className="ctrl" onClick={toggleFullscreen} title="Taste F">⛶ Vollbild</button>
-          <a className="ctrl" href={`/app/results/${live.id}?print=1`} target="_blank" rel="noreferrer">⬇ PDF</a>
+          <a className="ctrl" href={`${BASE}/app/results/${live.id}?print=1`} target="_blank" rel="noreferrer">⬇ PDF</a>
           <button
             className="ctrl text-red-300"
             onClick={async () => {

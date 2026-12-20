@@ -1,0 +1,12 @@
+# Alles im api-Ordner läuft über index.php. lib/, data/ und config.php sind nicht direkt abrufbar.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(lib|data)(/|$) - [F,L]
+  RewriteRule ^config(\.sample)?\.php$ - [F,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+<FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm)$">
+  Require all denied
+</FilesMatch>
+Options -Indexes

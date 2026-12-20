@@ -11,7 +11,9 @@
     "dev": "concurrently -k -n server,client -c blue,green \"node --env-file-if-exists=.env --watch --disable-warning=ExperimentalWarning server/index.js\" \"vite\"",
     "build": "vite build",
     "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server/index.js",
-    "test": "node --disable-warning=ExperimentalWarning --test server/test/live.test.js"
+    "test": "node --disable-warning=ExperimentalWarning --test server/test/live.test.js",
+    "build:php": "node scripts/build-php.mjs",
+    "test:php": "node --test server/test/php.test.js"
   },
   "dependencies": {
     "express": "^5.1.0",

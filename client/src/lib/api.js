@@ -1,5 +1,8 @@
+/** Installationspfad, z. B. '' (Domain-Wurzel) oder '/klassenlive' (Unterordner). */
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 export async function api(path, { method = 'GET', body } = {}) {
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${BASE}/api${path}`, {
     method,
     credentials: 'same-origin',
     headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
@@ -25,6 +28,7 @@ export const getConfig = () => (configPromise ||= api('/config'));
 /** Adresse, die Schüler:innen erreichen können (für QR-Code und Anzeige). */
 export function joinBase(config) {
   if (config?.publicUrl) return config.publicUrl.replace(/\/$/, '');
+  if (config?.transport === 'poll') return window.location.origin + BASE;
   const { hostname, origin } = window.location;
   const local = ['localhost', '127.0.0.1', '::1'].includes(hostname);
   if (local && config?.lanUrls?.length) {
@@ -34,7 +38,7 @@ export function joinBase(config) {
     if (port) u.port = port;
     return u.origin;
   }
-  return origin;
+  return origin + BASE;
 }
 
 export const formatCode = (c) => (c ? `${String(c).slice(0, 3)} ${String(c).slice(3)}` : '');

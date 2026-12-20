@@ -47,6 +47,18 @@ Tests (simuliert eine Klasse mit 40 Teilnehmenden): `npm test`
 - Lehrkräfte können gespeicherte Ergebnisse jederzeit löschen.
 - **Hosting**: Für den Einsatz über das Schulnetz hinaus auf einem Server in Deutschland/EU betreiben (z. B. Hetzner, IONOS, Schulträger-Rechenzentrum) – mit HTTPS (Reverse-Proxy wie Caddy oder nginx) und `COOKIE_SECURE=true`. Vor dem Einsatz Datenschutzbeauftragte:n der Schule einbinden (Verzeichnis der Verarbeitungstätigkeiten).
 
+## Variante für Shared Hosting (PHP + MariaDB)
+
+Für Webhosting ohne Node.js (z. B. Hetzner Webhosting M) gibt es eine PHP-Variante mit gleicher Oberfläche. Statt WebSockets fragen die Geräte regelmäßig nach (Polling, ca. 1 s Verzögerung).
+
+```bash
+npm run build:php                          # Paket für Domain/Subdomain → dist-php/www
+KL_BASE=/klassenlive/ npm run build:php    # Paket für einen Unterordner
+npm run test:php                           # Test mit 40 simulierten Teilnehmenden (SQLite)
+```
+
+Installationsanleitung: [php/ANLEITUNG.md](php/ANLEITUNG.md). Code: `php/api/` (PHP 8.1+, PDO MySQL/MariaDB oder SQLite).
+
 ## Betrieb auf einem Server
 
 ```bash
