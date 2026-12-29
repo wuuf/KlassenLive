@@ -44,6 +44,7 @@ Tests (simuliert eine Klasse mit 40 Teilnehmenden): `npm test`
 - **Keine IP-Adressen**: kein Request-Logging, Express `trust proxy` aus, Socket.io speichert nichts.
 - **Datensparsamkeit**: Wer was geantwortet hat, liegt nur im Arbeitsspeicher und wird beim Beenden verworfen. In der Datenbank landen nur zusammengefasste Ergebnisse (Zählwerte, Begriffe). Spitznamen werden nie gespeichert.
 - **Keine Drittanbieter**: keine CDNs, Google Fonts, Analytics oder Tracker. Strenge Content-Security-Policy.
+- **Impressum und Datenschutzerklärung** unter `/impressum` und `/datenschutz`. Die Betreiberangaben stehen nicht im Repository, sondern in `php/api/betreiber.php` (Vorlage: `betreiber.sample.php`) bzw. in den `OPERATOR_*`-Variablen in `.env`.
 - **Ratelimit** pro Teilnehmer-Token (12 Eingaben / 10 s) und für Login-Versuche.
 - Lehrkräfte können gespeicherte Ergebnisse jederzeit löschen.
 - **Hosting**: Für den Einsatz über das Schulnetz hinaus auf einem Server in Deutschland/EU betreiben (z. B. Hetzner, IONOS, Schulträger-Rechenzentrum) – mit HTTPS (Reverse-Proxy wie Caddy oder nginx) und `COOKIE_SECURE=true`. Vor dem Einsatz Datenschutzbeauftragte:n der Schule einbinden (Verzeichnis der Verarbeitungstätigkeiten).

@@ -31,7 +31,7 @@ const token = (i) => `testtoken-${String(i).padStart(4, '0')}-abcdefgh`;
 
 before(async () => {
   proc = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', 'server/index.js'], {
-    env: { ...process.env, PORT: String(PORT), DATA_DIR: dataDir },
+    env: { ...process.env, PORT: String(PORT), DATA_DIR: dataDir, OPERATOR_NAME: 'Test Betreiber', OPERATOR_ADDRESS: 'Weg 1|12345 Ort' },
     stdio: 'pipe',
   });
   for (let i = 0; i < 50; i++) {
@@ -44,6 +44,12 @@ after(() => {
   for (const s of allSockets) s.close();
   proc.kill();
   fs.rmSync(dataDir, { recursive: true, force: true });
+});
+
+test('Betreiberangaben für das Impressum', async () => {
+  const { operator } = (await req('/api/config')).data;
+  assert.equal(operator.name, 'Test Betreiber');
+  assert.deepEqual(operator.address, ['Weg 1', '12345 Ort']);
 });
 
 test('Registrierung, Login-Schutz und Präsentation', async () => {

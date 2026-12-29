@@ -49,13 +49,16 @@ after(() => {
 });
 
 test('Frontend und Weiterleitungen', async () => {
-  for (const p of ['/', '/j/123456', '/app']) {
+  for (const p of ['/', '/j/123456', '/app', '/impressum', '/datenschutz']) {
     const r = await fetch(BASE + p);
     assert.equal(r.status, 200);
     assert.match(await r.text(), /<div id="root">/);
   }
   const c = await req('/api/config');
   assert.equal(c.data.transport, 'poll');
+  // Betreiberangaben fürs Impressum: aus betreiber.php, sonst null
+  if (fs.existsSync('dist-php/www/api/betreiber.php')) assert.ok(c.data.operator.name && c.data.operator.address.length);
+  else assert.equal(c.data.operator, null);
 });
 
 test('Registrierung mit Schulcode, Login, Präsentationen', async () => {

@@ -37,6 +37,8 @@ In der konsoleH eine Subdomain anlegen, z. B. `live`. Notiere dir, auf welchen O
    - Bei `registration_code` einen Code eintragen, z. B. `'lehrerzimmer2027'`. Dann können sich nur Lehrkräfte registrieren, die diesen Code kennen.
    - Bei `public_url` die Adresse eintragen, z. B. `'https://live.meine-schule.de'`. Diese Adresse erscheint dann auch im QR-Code.
 
+3. Für Impressum und Datenschutzerklärung `api/betreiber.php` prüfen. Fehlt die Datei, `api/betreiber.sample.php` kopieren, umbenennen und ausfüllen. Ohne sie fehlen auf beiden Seiten Name und Anschrift.
+
 ## 6. HTTPS einschalten
 
 In der konsoleH ein kostenloses SSL-Zertifikat (Let's Encrypt) für die (Sub-)Domain aktivieren. Die Menünamen können je nach konsoleH-Version leicht abweichen.
@@ -61,11 +63,17 @@ Name und Passwort ändert jede Lehrkraft selbst: oben rechts auf den eigenen Nam
 
 **Ausgesperrt?** Trage in `api/config.php` die Zeile `'admin_email' => 'deine@adresse.de',` mit der Adresse eines bestehenden Kontos ein und melde dich damit neu an. Das Konto hat dann wieder Administrationsrechte. Entferne die Zeile danach.
 
+## Impressum und Datenschutzerklärung
+
+Beide Seiten sind unter `/impressum` und `/datenschutz` erreichbar und in der App verlinkt. Name, Anschrift, Hoster und Aufsichtsbehörde stehen in `api/betreiber.php`. Änderst du dort etwas, gilt es sofort.
+
+Die Texte sind keine Rechtsberatung. Für den Einsatz im Unterricht sollte die oder der Datenschutzbeauftragte der Schule sie prüfen.
+
 ## Datenschutz
 
 - Die App speichert keine IP-Adressen und keine personenbezogenen Daten der Schülerinnen und Schüler.
 - Wer was geantwortet hat, wird beim Beenden der Sitzung gelöscht. Gespeichert bleiben nur die zusammengefassten Ergebnisse.
-- **Achtung:** Der Webserver des Hosters führt eigene Zugriffsprotokolle, und diese enthalten normalerweise IP-Adressen. Prüfe in der konsoleH bei den Logfile-Einstellungen, ob du die Protokollierung abschalten oder anonymisieren kannst. Halte die Speicherdauer im Verzeichnis der Verarbeitungstätigkeiten fest.
+- **Achtung:** Der Webserver des Hosters führt eigene Zugriffsprotokolle, und diese enthalten normalerweise IP-Adressen. Prüfe in der konsoleH bei den Logfile-Einstellungen, ob du die Protokollierung abschalten oder anonymisieren kannst. Halte die Speicherdauer im Verzeichnis der Verarbeitungstätigkeiten fest. Sie muss zu `log_days` in `api/betreiber.php` passen: Hetzner löscht anonymisierte Protokolle ohne eigene Einstellung nicht.
 - Hetzner hostet in Deutschland. Schließe mit Hetzner einen Auftragsverarbeitungsvertrag ab (über das Hetzner-Kundenkonto).
 
 ## Grenzen der PHP-Variante
@@ -75,6 +83,6 @@ Name und Passwort ändert jede Lehrkraft selbst: oben rechts auf den eigenen Nam
 
 ## Updates
 
-Neue Version hochladen und dabei alle Dateien überschreiben, **außer `api/config.php`**. Lege vorher eine Sicherung der Datenbank an, z. B. mit dem Export in phpMyAdmin.
+Neue Version hochladen und dabei alle Dateien überschreiben, **außer `api/config.php`**. Hast du `api/betreiber.php` auf dem Server geändert, behalte auch diese Datei. Lege vorher eine Sicherung der Datenbank an, z. B. mit dem Export in phpMyAdmin.
 
 Neue Tabellen und Spalten legt die App beim ersten Aufruf selbst an. Beim Update auf die Version mit Nutzerverwaltung bekommt das **älteste Lehrkraft-Konto** die Administrationsrechte, alle Konten und Präsentationen bleiben erhalten.

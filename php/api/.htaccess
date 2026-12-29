@@ -1,8 +1,8 @@
-# Alles im api-Ordner läuft über index.php. lib/, data/ und config.php sind nicht direkt abrufbar.
+# Alles im api-Ordner läuft über index.php. lib/, data/, config.php und betreiber.php sind nicht direkt abrufbar.
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^(lib|data)(/|$) - [F,L]
-  RewriteRule ^config(\.sample)?\.php$ - [F,L]
+  RewriteRule ^(config|betreiber)(\.sample)?\.php$ - [F,L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^ index.php [L,QSA]
 </IfModule>

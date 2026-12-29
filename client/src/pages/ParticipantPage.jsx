@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { connect, emitAck } from '../lib/socket.js';
 import { participantToken, formatCode } from '../lib/api.js';
 import { getTheme } from '../lib/themes.js';
+import LegalLinks from '../components/LegalLinks.jsx';
 
 export default function ParticipantPage() {
   const { code } = useParams();
@@ -95,6 +96,7 @@ export default function ParticipantPage() {
           <SlideInput key={slide.id} slide={slide} theme={theme} myAnswer={state.myAnswers[slide.id]} socket={sockRef.current} onState={setState} />
         )}
       </main>
+      <footer className="text-center text-xs pb-4 space-x-4" style={{ color: theme.muted }}><LegalLinks newTab /></footer>
 
       {selfPaced && slides.length > 1 && (
         <nav className="sticky bottom-0 flex items-center gap-2 px-4 py-3" style={{ background: theme.surface }}>
@@ -110,7 +112,10 @@ export default function ParticipantPage() {
 function Screen({ theme, children }) {
   return (
     <div className="min-h-full flex items-center justify-center p-6 text-center" style={{ background: theme.bg, color: theme.fg }}>
-      <div>{children}</div>
+      <div>
+        {children}
+        <p className="text-xs mt-10 space-x-4" style={{ color: theme.muted }}><LegalLinks newTab /></p>
+      </div>
     </div>
   );
 }

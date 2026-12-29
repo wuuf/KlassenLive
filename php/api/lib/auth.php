@@ -72,6 +72,7 @@ function is_config_admin(string $email): bool {
 
 function start_session(string $teacherId): void {
     $tok = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
+    q('DELETE FROM auth_sessions WHERE expires_at < ?', [now_ms()]);
     q('INSERT INTO auth_sessions (token_hash, teacher_id, expires_at) VALUES (?, ?, ?)', [hash('sha256', $tok), $teacherId, now_ms() + SESSION_DAYS * 86400000]);
     set_auth_cookie($tok, SESSION_DAYS * 86400);
 }

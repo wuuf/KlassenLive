@@ -3,9 +3,10 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { api } from './lib/api.js';
 import JoinPage from './pages/JoinPage.jsx';
 import ParticipantPage from './pages/ParticipantPage.jsx';
-import PrivacyPage from './pages/PrivacyPage.jsx';
 
-// Lehrkraft-Bereich wird erst bei Bedarf geladen: Schüler-Geräte laden nur das Nötigste.
+// Rechtstexte und Lehrkraft-Bereich werden erst bei Bedarf geladen: Schüler-Geräte laden nur das Nötigste.
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage.jsx'));
+const ImprintPage = lazy(() => import('./pages/ImprintPage.jsx'));
 const LoginPage = lazy(() => import('./pages/AuthPages.jsx').then((m) => ({ default: m.LoginPage })));
 const RegisterPage = lazy(() => import('./pages/AuthPages.jsx').then((m) => ({ default: m.RegisterPage })));
 const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
@@ -52,6 +53,7 @@ export default function App() {
         <Route path="/" element={<JoinPage />} />
         <Route path="/j/:code" element={<ParticipantPage />} />
         <Route path="/datenschutz" element={<PrivacyPage />} />
+        <Route path="/impressum" element={<ImprintPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/registrieren" element={<RegisterPage />} />
         <Route path="/app" element={<RequireAuth><Dashboard /></RequireAuth>} />

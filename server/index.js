@@ -40,10 +40,25 @@ app.use('/api', (req, res, next) => {
 registerAuthRoutes(app);
 registerAdminRoutes(app);
 
+/** Betreiberangaben für Impressum und Datenschutzerklärung (aus .env). */
+function operatorInfo(env = process.env) {
+  if (!env.OPERATOR_NAME) return null;
+  return {
+    name: env.OPERATOR_NAME,
+    address: (env.OPERATOR_ADDRESS || '').split('|').map((s) => s.trim()).filter(Boolean),
+    email: env.OPERATOR_EMAIL || '',
+    note: env.OPERATOR_NOTE || '',
+    hosting: env.OPERATOR_HOSTING || '',
+    mailProvider: env.OPERATOR_MAIL_PROVIDER || '',
+    logDays: Number(env.OPERATOR_LOG_DAYS) || null,
+    authority: env.OPERATOR_AUTHORITY || '',
+  };
+}
+
 app.get('/api/config', (req, res) => {
   const lanUrls = Object.values(os.networkInterfaces()).flat()
     .filter((i) => i && i.family === 'IPv4' && !i.internal).map((i) => `http://${i.address}:${PORT}`);
-  res.json({ publicUrl: process.env.PUBLIC_URL || null, lanUrls, templates: Object.entries(TEMPLATES).map(([key, t]) => ({ key, title: t.title })) });
+  res.json({ publicUrl: process.env.PUBLIC_URL || null, lanUrls, operator: operatorInfo(), templates: Object.entries(TEMPLATES).map(([key, t]) => ({ key, title: t.title })) });
 });
 
 // ---------- Präsentationen ----------

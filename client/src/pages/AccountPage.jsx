@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useAuth } from '../App.jsx';
 import AppHeader from '../components/AppHeader.jsx';
+import LegalLinks from '../components/LegalLinks.jsx';
 
 export default function AccountPage() {
   const { teacher } = useAuth();
@@ -20,6 +21,7 @@ export default function AccountPage() {
         )}
         <PasswordForm />
       </main>
+      <footer className="text-center text-sm text-slate-600 pb-6 space-x-4"><LegalLinks /></footer>
     </div>
   );
 }

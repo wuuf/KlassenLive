@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api, fmtDate, getConfig, formatCode } from '../lib/api.js';
 import AppHeader from '../components/AppHeader.jsx';
+import LegalLinks from '../components/LegalLinks.jsx';
 import SlideView from '../components/SlideView.jsx';
 
 const TEMPLATE_INFO = {
@@ -84,6 +85,7 @@ export default function Dashboard() {
 
         {tab === 'results' && <ResultsList sessions={sessions} onDelete={(id) => act(() => api(`/sessions/${id}`, { method: 'DELETE' }))} />}
       </main>
+      <footer className="text-center text-sm text-slate-600 pb-6 space-x-4"><LegalLinks /></footer>
 
       {creating && <CreateDialog folders={folders} defaultFolder={folder.startsWith('__') ? '' : folder} onClose={() => setCreating(false)} onCreated={(p) => nav(`/app/edit/${p.id}`)} />}
     </div>

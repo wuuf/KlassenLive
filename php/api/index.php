@@ -19,6 +19,16 @@ function config(): array {
     return $c = require $file;
 }
 
+/** Betreiberangaben für Impressum und Datenschutzerklärung. null, solange betreiber.php fehlt. */
+function operator_info(): ?array {
+    $file = __DIR__ . '/betreiber.php';
+    if (!is_file($file)) return null;
+    $o = require $file;
+    return ['name' => (string) ($o['name'] ?? ''), 'address' => array_values((array) ($o['address'] ?? [])), 'email' => (string) ($o['email'] ?? ''),
+        'note' => (string) ($o['note'] ?? ''), 'hosting' => (string) ($o['hosting'] ?? ''), 'mailProvider' => (string) ($o['mail_provider'] ?? ''),
+        'logDays' => isset($o['log_days']) ? (int) $o['log_days'] : null, 'authority' => (string) ($o['authority'] ?? '')];
+}
+
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
 
@@ -44,7 +54,7 @@ if ($path === 'rt' && $method === 'POST') route_rt();
 
 if ($path === 'config') {
     $cfg = config();
-    json_out(['publicUrl' => $cfg['public_url'] ?? null, 'lanUrls' => [], 'transport' => 'poll',
+    json_out(['publicUrl' => $cfg['public_url'] ?? null, 'lanUrls' => [], 'transport' => 'poll', 'operator' => operator_info(),
         'templates' => array_map(fn($k, $t) => ['key' => $k, 'title' => $t['title']], array_keys(templates()), templates())]);
 }
 
