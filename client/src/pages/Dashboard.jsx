@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api, fmtDate, getConfig, formatCode } from '../lib/api.js';
-import { useAuth } from '../App.jsx';
+import AppHeader from '../components/AppHeader.jsx';
 import SlideView from '../components/SlideView.jsx';
 
 const TEMPLATE_INFO = {
@@ -13,9 +13,8 @@ const TEMPLATE_INFO = {
 };
 
 export default function Dashboard() {
-  const { teacher, logout } = useAuth();
   const nav = useNavigate();
-  const [tab, setTab] = useState('presentations');
+  const tab = useLocation().state?.tab === 'results' ? 'results' : 'presentations';
   const [items, setItems] = useState(null);
   const [sessions, setSessions] = useState(null);
   const [folder, setFolder] = useState('__all');
@@ -43,19 +42,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-full">
-      <header className="bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center gap-4">
-          <Link to="/app" className="font-extrabold text-blue-800 text-xl">📊 KlassenLive</Link>
-          <nav className="flex gap-1 ml-4">
-            <button className={`btn-ghost ${tab === 'presentations' ? 'bg-slate-200' : ''}`} onClick={() => setTab('presentations')}>Präsentationen</button>
-            <button className={`btn-ghost ${tab === 'results' ? 'bg-slate-200' : ''}`} onClick={() => setTab('results')}>Ergebnisse</button>
-          </nav>
-          <div className="ml-auto flex items-center gap-3 text-sm">
-            <span className="text-slate-600 hidden sm:inline">{teacher.name}</span>
-            <button className="btn-ghost" onClick={logout}>Abmelden</button>
-          </div>
-        </div>
-      </header>
+      <AppHeader active={tab} />
 
       <main className="max-w-6xl mx-auto px-4 py-8">
         {error && <div className="mb-4 rounded-lg bg-red-50 text-red-800 px-4 py-3" role="alert">{error}</div>}

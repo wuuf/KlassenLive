@@ -9,6 +9,7 @@ require __DIR__ . '/lib/profanity.php';
 require __DIR__ . '/lib/slides.php';
 require __DIR__ . '/lib/auth.php';
 require __DIR__ . '/lib/live.php';
+require __DIR__ . '/lib/admin.php';
 
 function config(): array {
     static $c = null;
@@ -36,6 +37,8 @@ if ($path === '' && isset($_GET['r'])) $path = trim((string) $_GET['r'], '/');
 if (!in_array($method, ['GET', 'DELETE'], true) && stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) fail('Nur JSON-Anfragen erlaubt.', 415);
 
 if (str_starts_with($path, 'auth/')) { route_auth($method, $path); fail('Nicht gefunden.', 404); }
+
+if (str_starts_with($path, 'admin/')) { route_admin($method, $path); fail('Nicht gefunden.', 404); }
 
 if ($path === 'rt' && $method === 'POST') route_rt();
 

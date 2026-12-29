@@ -24,6 +24,7 @@ Tests (simuliert eine Klasse mit 40 Teilnehmenden): `npm test`
 | Bereich | Umgesetzt |
 | --- | --- |
 | Login | Registrierung/Login für Lehrkräfte (E-Mail + Passwort, scrypt-Hash, httpOnly-Cookie). Optional Registrierungscode der Schule. |
+| Nutzerverwaltung | Administration legt Konten an, bearbeitet, sperrt und löscht sie, setzt Passwörter zurück und schaltet die Selbstregistrierung an oder aus. Beim Löschen lassen sich Präsentationen und Ergebnisse übernehmen. Lehrkräfte ändern Name und Passwort unter „Mein Konto“. |
 | Beitritt | 6-stelliger Code (z. B. `482 910`), QR-Code führt direkt in die Sitzung (Code vorausgefüllt), optionaler Spitzname (pro Präsentation aktivierbar) |
 | Editor | Folien hinzufügen, duplizieren, löschen, per Drag & Drop sortieren; automatisches Speichern; 5 kontrastreiche Farbschemata; 4 Schriftgrößen |
 | Textfolien | Titel- und Inhaltslayout, Aufzählungen, **fett**, LaTeX-Formeln (`$a^2+b^2=c^2$`), Bild per Drag & Drop |
@@ -90,7 +91,8 @@ Abweichung vom PRD-Vorschlag: SQLite statt PostgreSQL + Redis, damit die App ohn
 ```
 server/
   index.js       REST-API, Auslieferung des Frontends
-  auth.js        Lehrkraft-Login
+  auth.js        Lehrkraft-Login, eigenes Konto
+  admin.js       Nutzerverwaltung (nur Administration)
   live.js        Live-Sitzungen, Socket.io-Ereignisse, Auswertung
   slides.js      Folienmodell, Validierung, Vorlagen
   profanity.js   Schimpfwortfilter
@@ -100,6 +102,14 @@ client/src/
   pages/         Beitritt, Teilnahme, Login, Übersicht, Editor, Präsentation, Ergebnisse
   components/    Folienansicht, Diagramme, Wortwolke, QR-Code
 ```
+
+## Nutzerverwaltung
+
+Das erste Konto einer neuen Installation bekommt die Rolle **Administration**. Bei einer bestehenden Installation übernimmt sie beim Update das älteste Konto. Die Verwaltung liegt unter `/app/nutzer`.
+
+Neue Konten und zurückgesetzte Passwörter bekommen ein vorläufiges Passwort, das nur einmal angezeigt wird und bei der ersten Anmeldung geändert werden muss. E-Mails verschickt die App nicht.
+
+Kommt niemand mehr in die Administration, `ADMIN_EMAIL` (Node) bzw. `admin_email` in `api/config.php` (PHP) auf die Adresse eines bestehenden Kontos setzen. Es bekommt die Rechte bei der nächsten Anmeldung. Danach den Eintrag wieder entfernen.
 
 ## Noch offen / Ideen
 

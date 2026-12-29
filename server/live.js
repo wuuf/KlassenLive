@@ -164,6 +164,11 @@ function endSession(s) {
   io?.to(`p:${s.code}`).emit('pstate', { ...s.presenterState(), ended: true });
 }
 
+/** Beendet alle laufenden Sitzungen einer Lehrkraft (Konto gesperrt oder gelöscht). */
+export function endSessionsOfTeacher(teacherId) {
+  for (const s of [...sessions.values()]) if (s.teacherId === teacherId) endSession(s);
+}
+
 setInterval(() => {
   for (const s of sessions.values()) if (Date.now() - s.lastActivity > IDLE_MS) endSession(s);
 }, 10 * 60 * 1000).unref();

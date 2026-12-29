@@ -31,6 +31,9 @@ export class RateLimiter {
     this.hits.set(key, arr);
     return true;
   }
+  reset(key) {
+    this.hits.delete(key);
+  }
   sweep() {
     const now = Date.now();
     for (const [k, arr] of this.hits) if (!arr.some((t) => now - t < this.windowMs)) this.hits.delete(k);

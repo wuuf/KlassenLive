@@ -16,6 +16,10 @@ fs.cpSync('php/api', path.join(out, 'api'), {
   filter: (src) => !/config\.php$/.test(src) && !/\.sqlite/.test(src),
 });
 
+// Ordner für die SQLite-Datei anlegen und gegen Zugriff von außen sperren (data/ ist nicht in Git)
+fs.mkdirSync(path.join(out, 'api/data'), { recursive: true });
+fs.copyFileSync('php/api/lib/.htaccess', path.join(out, 'api/data/.htaccess'));
+
 fs.writeFileSync(
   path.join(out, '.htaccess'),
   `# KlassenLive – Weiterleitungen für Apache (Hetzner Webhosting u. a.)

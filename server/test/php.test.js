@@ -6,6 +6,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { adminFlow } from './admin-flow.js';
 
 const PORT = 4100 + Math.floor(Math.random() * 80);
 const BASE = `http://localhost:${PORT}`;
@@ -206,3 +207,5 @@ test('Live-Sitzung mit 40 Teilnehmenden über Polling', async () => {
   r = await req(`/api/sessions/${sessionId}`, { method: 'DELETE' });
   assert.equal(r.status, 200);
 });
+
+test('Nutzerverwaltung', () => adminFlow(BASE, { email: 'l@schule.de', password: 'geheim123', registrationCode: 'schule123' }));

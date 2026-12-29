@@ -19,7 +19,7 @@ function Shell({ title, children, footer }) {
 }
 
 export function LoginPage() {
-  const { teacher, setTeacher } = useAuth();
+  const { teacher, setTeacher, registrationOpen } = useAuth();
   const nav = useNavigate();
   const loc = useLocation();
   const [email, setEmail] = useState('');
@@ -28,7 +28,9 @@ export function LoginPage() {
   const [busy, setBusy] = useState(false);
   if (teacher) return <Navigate to={loc.state?.from || '/app'} replace />;
   return (
-    <Shell title="Anmelden als Lehrkraft" footer={<>Noch kein Konto? <Link className="text-blue-700 underline" to="/registrieren">Registrieren</Link></>}>
+    <Shell title="Anmelden als Lehrkraft" footer={registrationOpen
+      ? <>Noch kein Konto? <Link className="text-blue-700 underline" to="/registrieren">Registrieren</Link><br />Passwort vergessen? Die Administration deiner Schule hilft dir weiter.</>
+      : 'Noch kein Konto oder Passwort vergessen? Die Administration deiner Schule hilft dir weiter.'}>
       <form
         className="space-y-4"
         onSubmit={async (e) => {
@@ -62,12 +64,18 @@ export function LoginPage() {
 }
 
 export function RegisterPage() {
-  const { teacher, setTeacher, registrationNeedsCode } = useAuth();
+  const { teacher, setTeacher, registrationNeedsCode, registrationOpen } = useAuth();
   const nav = useNavigate();
   const [form, setForm] = useState({ name: '', email: '', password: '', registrationCode: '' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   if (teacher) return <Navigate to="/app" replace />;
+  if (!registrationOpen)
+    return (
+      <Shell title="Registrierung geschlossen" footer={<Link className="text-blue-700 underline" to="/login">Zur Anmeldung</Link>}>
+        <p className="text-slate-700">Neue Konten legt die Administration deiner Schule an. Bitte wende dich dorthin.</p>
+      </Shell>
+    );
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   return (
     <Shell title="Konto für Lehrkräfte anlegen" footer={<>Schon registriert? <Link className="text-blue-700 underline" to="/login">Anmelden</Link></>}>
@@ -89,7 +97,7 @@ export function RegisterPage() {
         }}
       >
         <div>
-          <label className="label" htmlFor="name">Name (wird nur dir angezeigt)</label>
+          <label className="label" htmlFor="name">Name (sehen nur du und die Administration)</label>
           <input id="name" className="input" value={form.name} onChange={set('name')} placeholder="z. B. Frau Müller" required />
         </div>
         <div>

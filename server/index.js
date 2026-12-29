@@ -8,6 +8,7 @@ import express from 'express';
 import { Server } from 'socket.io';
 import { db } from './db.js';
 import { registerAuthRoutes, requireTeacher } from './auth.js';
+import { registerAdminRoutes } from './admin.js';
 import { sanitizeData, templateData, TEMPLATES } from './slides.js';
 import { attachRealtime, startOrGetSession, activeSessionForPresentation } from './live.js';
 import { newId, cleanText } from './util.js';
@@ -37,6 +38,7 @@ app.use('/api', (req, res, next) => {
 });
 
 registerAuthRoutes(app);
+registerAdminRoutes(app);
 
 app.get('/api/config', (req, res) => {
   const lanUrls = Object.values(os.networkInterfaces()).flat()

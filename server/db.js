@@ -55,6 +55,20 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_live_teacher ON live_sessions(teacher_id);
 `);
 
+// Nutzerverwaltung: Spalten in bestehenden Datenbanken ergänzen, vorhandene Konten bleiben erhalten.
+const columns = new Set(db.prepare('PRAGMA table_info(teachers)').all().map((c) => c.name));
+if (!columns.has('role')) db.exec("ALTER TABLE teachers ADD COLUMN role TEXT NOT NULL DEFAULT 'teacher'");
+if (!columns.has('active')) db.exec('ALTER TABLE teachers ADD COLUMN active INTEGER NOT NULL DEFAULT 1');
+if (!columns.has('must_change_pw')) db.exec('ALTER TABLE teachers ADD COLUMN must_change_pw INTEGER NOT NULL DEFAULT 0');
+db.exec('CREATE TABLE IF NOT EXISTS settings (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
+// Gibt es noch keine Administration, übernimmt das älteste Konto.
+if (!db.prepare("SELECT 1 FROM teachers WHERE role = 'admin'").get())
+  db.exec("UPDATE teachers SET role = 'admin' WHERE id = (SELECT id FROM teachers ORDER BY created_at, id LIMIT 1)");
+
+export const getSetting = (k, fallback) => db.prepare('SELECT v FROM settings WHERE k = ?').get(k)?.v ?? fallback;
+export const setSetting = (k, v) =>
+  db.prepare('INSERT INTO settings (k, v) VALUES (?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v').run(k, v);
+
 // Live-Sitzungen leben im Arbeitsspeicher. Nach einem Neustart gelten offene Sitzungen als beendet.
 db.prepare('UPDATE live_sessions SET ended_at = ? WHERE ended_at IS NULL').run(Date.now());
 db.prepare('DELETE FROM auth_sessions WHERE expires_at < ?').run(Date.now());
