@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
 import { useAuth } from '../App.jsx';
+import LegalLinks from '../components/LegalLinks.jsx';
 
 function Shell({ title, children, footer }) {
   return (
@@ -13,6 +14,7 @@ function Shell({ title, children, footer }) {
           {children}
         </div>
         <div className="text-center text-sm text-slate-600 mt-4">{footer}</div>
+        <div className="text-center text-sm text-slate-600 mt-6 space-x-4"><LegalLinks /></div>
       </div>
     </div>
   );

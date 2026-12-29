@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { api, BASE } from '../lib/api.js';
 import { useAuth } from '../App.jsx';
 import AppHeader from '../components/AppHeader.jsx';
+import LegalLinks from '../components/LegalLinks.jsx';
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const fmtDay = (ts) => new Date(ts).toLocaleDateString('de-DE', { dateStyle: 'medium' });
@@ -122,6 +123,7 @@ export default function UsersPage() {
           </>
         )}
       </main>
+      <footer className="text-center text-sm text-slate-600 pb-6 space-x-4"><LegalLinks /></footer>
 
       {dialog?.type === 'edit' && (
         <EditDialog

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import LegalLinks from '../components/LegalLinks.jsx';
 
 export default function JoinPage() {
   const [code, setCode] = useState('');
@@ -41,7 +42,7 @@ export default function JoinPage() {
       </main>
       <footer className="text-center text-sm text-blue-200 pb-6 space-x-4">
         <Link to="/login" className="underline">Für Lehrkräfte</Link>
-        <Link to="/datenschutz" className="underline">Datenschutz</Link>
+        <LegalLinks />
       </footer>
     </div>
   );

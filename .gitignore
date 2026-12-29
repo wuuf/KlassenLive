@@ -7,3 +7,4 @@ data/
 dist-php/
 php/api/config.php
 php/api/data/*.sqlite*
+php/api/betreiber.php
