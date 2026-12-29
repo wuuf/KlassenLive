@@ -43,9 +43,23 @@ In der konsoleH ein kostenloses SSL-Zertifikat (Let's Encrypt) für die (Sub-)Do
 
 ## 7. Loslegen
 
-`https://live.meine-schule.de/registrieren` öffnen und ein Lehrkraft-Konto anlegen. Die Tabellen in der Datenbank werden beim ersten Aufruf automatisch angelegt.
+`https://live.meine-schule.de/registrieren` öffnen und ein Lehrkraft-Konto anlegen. Dieses erste Konto bekommt automatisch die **Administrationsrechte**. Die Tabellen in der Datenbank werden beim ersten Aufruf automatisch angelegt.
 
 Schülerinnen und Schüler öffnen `https://live.meine-schule.de` und geben den Code ein, oder sie scannen den QR-Code.
+
+## Nutzer verwalten
+
+Als Administration siehst du oben im Menü den Punkt **Nutzer**. Dort kannst du:
+
+- Konten für Kolleginnen und Kollegen anlegen. Du bekommst ein vorläufiges Passwort zum Weitergeben, die App verschickt keine E-Mails.
+- vergessene Passwörter zurücksetzen,
+- Konten bearbeiten, sperren oder löschen. Beim Löschen kannst du die Präsentationen und Ergebnisse übernehmen.
+- weitere Personen zur Administration machen,
+- die Selbstregistrierung abschalten.
+
+Name und Passwort ändert jede Lehrkraft selbst: oben rechts auf den eigenen Namen klicken.
+
+**Ausgesperrt?** Trage in `api/config.php` die Zeile `'admin_email' => 'deine@adresse.de',` mit der Adresse eines bestehenden Kontos ein und melde dich damit neu an. Das Konto hat dann wieder Administrationsrechte. Entferne die Zeile danach.
 
 ## Datenschutz
 
@@ -61,4 +75,6 @@ Schülerinnen und Schüler öffnen `https://live.meine-schule.de` und geben den 
 
 ## Updates
 
-Neue Version hochladen und dabei alle Dateien überschreiben, **außer `api/config.php`**.
+Neue Version hochladen und dabei alle Dateien überschreiben, **außer `api/config.php`**. Lege vorher eine Sicherung der Datenbank an, z. B. mit dem Export in phpMyAdmin.
+
+Neue Tabellen und Spalten legt die App beim ersten Aufruf selbst an. Beim Update auf die Version mit Nutzerverwaltung bekommt das **älteste Lehrkraft-Konto** die Administrationsrechte, alle Konten und Präsentationen bleiben erhalten.

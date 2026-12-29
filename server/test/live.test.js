@@ -5,6 +5,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { adminFlow } from './admin-flow.js';
 import { io } from 'socket.io-client';
 
 const PORT = 3900 + Math.floor(Math.random() * 90);
@@ -220,3 +221,5 @@ test('Live-Sitzung mit 40 Teilnehmenden', async () => {
   for (const s of students) s.close();
   presenter.close();
 });
+
+test('Nutzerverwaltung', () => adminFlow(BASE, { email: 'lehrer@schule.de', password: 'geheim123' }));

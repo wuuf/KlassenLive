@@ -28,7 +28,7 @@ function migrate(PDO $pdo): void {
     $engine = $mysql ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4' : '';
     try {
         $v = (int) $pdo->query('SELECT v FROM kl_meta LIMIT 1')->fetchColumn();
-        if ($v >= 1) return;
+        if ($v >= 2) return;
     } catch (Throwable $e) { /* noch keine Tabellen */ }
     $pdo->exec("CREATE TABLE IF NOT EXISTS kl_meta (v INT NOT NULL)$engine");
     $pdo->exec("CREATE TABLE IF NOT EXISTS teachers (
@@ -57,14 +57,39 @@ function migrate(PDO $pdo): void {
         'CREATE INDEX idx_live_code ON live_sessions (code, ended_at)',
         'CREATE INDEX idx_login_k ON login_attempts (k)',
     ] as $sql) { try { $pdo->exec($sql); } catch (Throwable $e) { /* existiert schon */ } }
+    // Version 2: Nutzerverwaltung. Bestehende Konten bleiben erhalten.
+    foreach ([
+        "ALTER TABLE teachers ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'teacher'",
+        'ALTER TABLE teachers ADD COLUMN active INT NOT NULL DEFAULT 1',
+        'ALTER TABLE teachers ADD COLUMN must_change_pw INT NOT NULL DEFAULT 0',
+    ] as $sql) { try { $pdo->exec($sql); } catch (Throwable $e) { /* existiert schon */ } }
+    $pdo->query('SELECT role, active, must_change_pw FROM teachers LIMIT 1')->fetchAll(); // bricht ab, falls die Spalten fehlen
+    $pdo->exec("CREATE TABLE IF NOT EXISTS kl_settings (k VARCHAR(50) PRIMARY KEY, v VARCHAR(255) NOT NULL)$engine");
+    // Gibt es noch keine Administration, übernimmt das älteste Konto.
+    if (!$pdo->query("SELECT id FROM teachers WHERE role = 'admin' LIMIT 1")->fetch()) {
+        $first = $pdo->query('SELECT id FROM teachers ORDER BY created_at, id LIMIT 1')->fetch();
+        if ($first) $pdo->prepare("UPDATE teachers SET role = 'admin' WHERE id = ?")->execute([$first['id']]);
+    }
     $pdo->exec('DELETE FROM kl_meta');
-    $pdo->exec('INSERT INTO kl_meta (v) VALUES (1)');
+    $pdo->exec('INSERT INTO kl_meta (v) VALUES (2)');
 }
 
 function q(string $sql, array $params = []): PDOStatement {
     $st = db()->prepare($sql);
     $st->execute($params);
     return $st;
+}
+
+function setting(string $k, string $default): string {
+    $r = q('SELECT v FROM kl_settings WHERE k = ?', [$k])->fetch();
+    return $r ? $r['v'] : $default;
+}
+
+function set_setting(string $k, string $v): void {
+    with_lock(function () use ($k, $v) {
+        q('DELETE FROM kl_settings WHERE k = ?', [$k]);
+        q('INSERT INTO kl_settings (k, v) VALUES (?, ?)', [$k, $v]);
+    });
 }
 
 /** Führt $fn mit gesperrter Zeile der Live-Sitzung aus (gegen gleichzeitige Schreibzugriffe von 40 Geräten). */
