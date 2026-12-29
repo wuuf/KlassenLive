@@ -63,6 +63,12 @@ Name und Passwort ändert jede Lehrkraft selbst: oben rechts auf den eigenen Nam
 
 **Ausgesperrt?** Trage in `api/config.php` die Zeile `'admin_email' => 'deine@adresse.de',` mit der Adresse eines bestehenden Kontos ein und melde dich damit neu an. Das Konto hat dann wieder Administrationsrechte. Entferne die Zeile danach.
 
+## Marp-Präsentationen importieren
+
+In der Übersicht auf **Importieren** klicken und die Markdown-Datei (`.md`) auswählen. Hat die Präsentation Bilder, wähle sie mit aus oder nimm gleich den ganzen Ordner. Nach der Vorschau entsteht daraus eine normale Präsentation, die du im Editor um Abstimmungen und Wortwolken ergänzen kannst.
+
+Eigenes CSS, Kopf- und Fußzeilen, Sprechernotizen und Bilder aus dem Internet werden nicht übernommen. PDF-, PowerPoint- und HTML-Exporte aus Marp funktionieren nicht, nimm die ursprüngliche `.md`-Datei.
+
 ## Impressum und Datenschutzerklärung
 
 Beide Seiten sind unter `/impressum` und `/datenschutz` erreichbar und in der App verlinkt. Name, Anschrift, Hoster und Aufsichtsbehörde stehen in `api/betreiber.php`. Änderst du dort etwas, gilt es sofort.

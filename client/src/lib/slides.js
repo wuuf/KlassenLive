@@ -26,8 +26,8 @@ export function defaultSlide(type) {
 
 export const slideLabel = (s) => s.title || s.question || '(ohne Titel)';
 
-/** Bild verkleinern und als Data-URL zurückgeben (max. 1600 px, JPEG bzw. PNG bei Transparenz). */
-export function fileToDataUrl(file, maxSize = 1600) {
+/** Bild verkleinern und als Data-URL zurückgeben (max. 1600 px, JPEG bzw. PNG bei Transparenz). compact: immer JPEG auf weißem Grund. */
+export function fileToDataUrl(file, maxSize = 1600, compact = false) {
   return new Promise((resolve, reject) => {
     if (!file || !file.type.startsWith('image/')) return reject(new Error('Bitte eine Bilddatei wählen.'));
     const reader = new FileReader();
@@ -43,8 +43,13 @@ export function fileToDataUrl(file, maxSize = 1600) {
         const c = document.createElement('canvas');
         c.width = Math.round(img.width * scale);
         c.height = Math.round(img.height * scale);
-        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-        const png = file.type === 'image/png';
+        const ctx = c.getContext('2d');
+        if (compact) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, c.width, c.height);
+        }
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        const png = file.type === 'image/png' && !compact;
         let url = c.toDataURL(png ? 'image/png' : 'image/jpeg', 0.85);
         if (url.length > 1_900_000) url = c.toDataURL('image/jpeg', 0.8);
         if (url.length > 1_900_000) return reject(new Error('Das Bild ist zu groß.'));

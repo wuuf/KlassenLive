@@ -363,7 +363,7 @@ function SlideForm({ slide, onChange }) {
           </Field>
           <Field label="Überschrift"><input className="input" value={slide.title} onChange={(e) => onChange({ title: e.target.value })} /></Field>
           <Field label="Untertitel"><input className="input" value={slide.subtitle} onChange={(e) => onChange({ subtitle: e.target.value })} /></Field>
-          <Field label="Text" hint="„- “ am Zeilenanfang = Aufzählung, **fett**, Formeln mit $a^2+b^2=c^2$">
+          <Field label="Text" hint="„- “ am Zeilenanfang = Aufzählung, **fett**, *kursiv*, ### Zwischenüberschrift, | Tabelle |, Formeln mit $a^2+b^2=c^2$">
             <textarea className="input font-mono text-sm" rows={8} value={slide.body} onChange={(e) => onChange({ body: e.target.value })} />
           </Field>
           <Field label="Bild"><ImageDrop value={slide.image} onChange={(image) => onChange({ image })} /></Field>
