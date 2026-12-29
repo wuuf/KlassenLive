@@ -27,7 +27,8 @@ Tests (simuliert eine Klasse mit 40 Teilnehmenden): `npm test`
 | Nutzerverwaltung | Administration legt Konten an, bearbeitet, sperrt und löscht sie, setzt Passwörter zurück und schaltet die Selbstregistrierung an oder aus. Beim Löschen lassen sich Präsentationen und Ergebnisse übernehmen. Lehrkräfte ändern Name und Passwort unter „Mein Konto“. |
 | Beitritt | 6-stelliger Code (z. B. `482 910`), QR-Code führt direkt in die Sitzung (Code vorausgefüllt), optionaler Spitzname (pro Präsentation aktivierbar) |
 | Editor | Folien hinzufügen, duplizieren, löschen, per Drag & Drop sortieren; automatisches Speichern; 5 kontrastreiche Farbschemata; 4 Schriftgrößen |
-| Textfolien | Titel- und Inhaltslayout, Aufzählungen, **fett**, LaTeX-Formeln (`$a^2+b^2=c^2$`), Bild per Drag & Drop |
+| Textfolien | Titel- und Inhaltslayout, Aufzählungen (auch eingerückt), Tabellen, Code, Zitate, Links, **fett**, *kursiv*, LaTeX-Formeln (`$a^2+b^2=c^2$`), Bild per Drag & Drop |
+| Import | Marp-Präsentationen und andere Markdown-Dateien (`.md`) samt Bildern, mit Vorschau. Die Umwandlung läuft im Browser. |
 | Wortwolke | 1–5 Begriffe pro Person, Zeichenlimit, Zusammenfassung ohne Groß-/Kleinschreibung, häufige Begriffe groß und mittig |
 | Abstimmung | 2–8 Antworten (Text und/oder Bild), Einzel-/Mehrfachauswahl, Balken- oder Tortendiagramm mit Anzahl und Prozent, Quiz-Modus mit richtiger Antwort |
 | Ranking | bis zu 6 Elemente, gewichtete Punkte (Platz 1 = N Punkte), Ø-Platz |
@@ -111,6 +112,16 @@ Das erste Konto einer neuen Installation bekommt die Rolle **Administration**. B
 Neue Konten und zurückgesetzte Passwörter bekommen ein vorläufiges Passwort, das nur einmal angezeigt wird und bei der ersten Anmeldung geändert werden muss. E-Mails verschickt die App nicht.
 
 Kommt niemand mehr in die Administration, `ADMIN_EMAIL` (Node) bzw. `admin_email` in `api/config.php` (PHP) auf die Adresse eines bestehenden Kontos setzen. Es bekommt die Rechte bei der nächsten Anmeldung. Danach den Eintrag wieder entfernen.
+
+## Import aus Marp
+
+Übersicht → **Importieren**, dann die `.md`-Datei mit ihren Bildern oder den ganzen Ordner wählen. Der Parser liegt in `client/src/lib/marp.js`.
+
+- Übernommen: Folientrenner, `headingDivider`, Titel, Untertitel, Listen, Tabellen, Code, Zitate, Links, Formeln, lokale Bilder (auch `![bg]`).
+- Jede Folie hat Platz für ein Bild. Weitere Bilder derselben Folie kommen auf Folgefolien.
+- Farbschema: `gaia` wird zu „Sand“, `class: invert` zu „Dunkel“, alles andere zu „Hell“.
+- Nicht übernommen: eigenes CSS, Hintergrundfarben, Kopf- und Fußzeilen, Sprechernotizen und Bilder aus dem Internet (Datenschutz).
+- PDF-, PowerPoint- und HTML-Exporte aus Marp lassen sich nicht importieren.
 
 ## Noch offen / Ideen
 

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api, fmtDate, getConfig, formatCode } from '../lib/api.js';
 import AppHeader from '../components/AppHeader.jsx';
+import ImportDialog from '../components/ImportDialog.jsx';
 import LegalLinks from '../components/LegalLinks.jsx';
 import SlideView from '../components/SlideView.jsx';
 
@@ -20,6 +21,7 @@ export default function Dashboard() {
   const [sessions, setSessions] = useState(null);
   const [folder, setFolder] = useState('__all');
   const [creating, setCreating] = useState(false);
+  const [importing, setImporting] = useState(false);
   const [error, setError] = useState('');
 
   const load = () => {
@@ -52,6 +54,7 @@ export default function Dashboard() {
           <>
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <h1 className="text-2xl font-bold mr-auto">Meine Präsentationen</h1>
+              <button className="btn-secondary" onClick={() => setImporting(true)}>Importieren</button>
               <button className="btn-primary" onClick={() => setCreating(true)}>＋ Neue Präsentation</button>
             </div>
 
@@ -87,6 +90,7 @@ export default function Dashboard() {
       </main>
       <footer className="text-center text-sm text-slate-600 pb-6 space-x-4"><LegalLinks /></footer>
 
+      {importing && <ImportDialog folders={folders} defaultFolder={folder.startsWith('__') ? '' : folder} onClose={() => setImporting(false)} onCreated={(p) => nav(`/app/edit/${p.id}`)} />}
       {creating && <CreateDialog folders={folders} defaultFolder={folder.startsWith('__') ? '' : folder} onClose={() => setCreating(false)} onCreated={(p) => nav(`/app/edit/${p.id}`)} />}
     </div>
   );

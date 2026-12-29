@@ -1,5 +1,5 @@
 import { getTheme } from '../lib/themes.js';
-import RichText from './RichText.jsx';
+import RichText, { MathText } from './RichText.jsx';
 import WordCloud from './WordCloud.jsx';
 import { PollBars, PollPie, RankingBars, ScaleChart, Leaderboard } from './Charts.jsx';
 
@@ -67,8 +67,8 @@ function TextSlide({ slide, theme, fontScale }) {
     return (
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center', gap: '2cqw' }}>
         {slide.image && <img src={slide.image} alt="" style={{ maxHeight: '32cqw', maxWidth: '70%', objectFit: 'contain', borderRadius: '1cqw' }} />}
-        <h1 style={{ margin: 0, fontSize: `${5.6 * fontScale}cqw`, fontWeight: 800, lineHeight: 1.1, letterSpacing: '-0.02em' }}>{slide.title}</h1>
-        {slide.subtitle && <p style={{ margin: 0, fontSize: `${2.8 * fontScale}cqw`, color: theme.muted }}>{slide.subtitle}</p>}
+        <h1 style={{ margin: 0, fontSize: `${5.6 * fontScale}cqw`, fontWeight: 800, lineHeight: 1.1, letterSpacing: '-0.02em' }}><MathText text={slide.title} /></h1>
+        {slide.subtitle && <p style={{ margin: 0, fontSize: `${2.8 * fontScale}cqw`, color: theme.muted }}><MathText text={slide.subtitle} /></p>}
         <div style={{ width: '8cqw', height: '0.6cqw', background: theme.accent, borderRadius: 99 }} />
         {slide.body && <RichText text={slide.body} style={{ fontSize: `${2.2 * fontScale}cqw`, maxWidth: '80%' }} />}
       </div>
@@ -76,9 +76,9 @@ function TextSlide({ slide, theme, fontScale }) {
   }
   return (
     <>
-      <h1 style={{ margin: 0, fontSize: `${4 * fontScale}cqw`, fontWeight: 800, lineHeight: 1.15, letterSpacing: '-0.01em' }}>{slide.title}</h1>
-      {slide.subtitle && <p style={{ margin: '0.6cqw 0 0', fontSize: `${2.4 * fontScale}cqw`, color: theme.muted }}>{slide.subtitle}</p>}
-      <div style={{ width: '6cqw', height: '0.5cqw', background: theme.accent, borderRadius: 99, margin: '1.6cqw 0 2cqw' }} />
+      <h1 style={{ margin: 0, fontSize: `${4 * fontScale}cqw`, fontWeight: 800, lineHeight: 1.15, letterSpacing: '-0.01em' }}><MathText text={slide.title} /></h1>
+      {slide.subtitle && <p style={{ margin: '0.6cqw 0 0', fontSize: `${2.4 * fontScale}cqw`, color: theme.muted }}><MathText text={slide.subtitle} /></p>}
+      {(slide.title || slide.subtitle) && <div style={{ width: '6cqw', height: '0.5cqw', background: theme.accent, borderRadius: 99, margin: '1.6cqw 0 2cqw' }} />}
       <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: '3cqw' }}>
         {slide.body && <RichText text={slide.body} style={{ flex: 1, fontSize: `${2.4 * fontScale}cqw`, overflow: 'hidden' }} />}
         {slide.image && (
